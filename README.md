@@ -3,7 +3,9 @@
 An example, and no part of Xmip: a content contract written in Go, built as
 a C shared library a node opens through the module boundary,
 `include/xmip_module.h` in
-[xmip-core-abi](https://github.com/xmip-io/xmip-core-abi) (ADR-0012).
+[xmip-core-abi](https://github.com/xmip-io/xmip-core-abi) (architecture
+decision record ADR-0012). It is Apache-2.0, so a module made from it stays
+its author's (ADR-0023, amendment 2026-11-28).
 
 **It embeds the Go runtime in the process that loads it.** cgo builds it with
 `-buildmode=c-shared`, and opening that library starts Go's scheduler and
@@ -22,7 +24,7 @@ Xmip's. The owner mounted it as an example on 2026-11-28: *Mount them all*.
   verdict.
 - `probe.go` and `contract_test.go`: `go test` drives the library as a host
   would, through a probe written in C against the header's own types: a
-  foreign ABI version refused, a Stream read three bytes at a time to its
+  foreign application binary interface (ABI) version refused, a Stream read three bytes at a time to its
   end, the bound descriptor implied and an unknown key not found.
 
 ## Where it stands
